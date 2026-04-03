@@ -1,0 +1,329 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="maze_world">
+
+    <plugin filename="ignition-gazebo-physics-system"
+            name="ignition::gazebo::systems::Physics"/>
+    <plugin filename="ignition-gazebo-user-commands-system"
+            name="ignition::gazebo::systems::UserCommands"/>
+    <plugin filename="ignition-gazebo-scene-broadcaster-system"
+            name="ignition::gazebo::systems::SceneBroadcaster"/>
+    <plugin filename="ignition-gazebo-sensors-system"
+            name="ignition::gazebo::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <scene>
+      <ambient>0.8 0.8 0.8 1</ambient>
+      <background>0.53 0.81 0.98 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <light name="sun" type="directional">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>50 50</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>50 50</size></plane></geometry>
+          <material>
+            <ambient>0.4 0.4 0.4 1</ambient>
+            <diffuse>0.6 0.6 0.6 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_outer_N">
+      <static>true</static>
+      <pose>0 8 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>16.4 0.2 2.5</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>16.4 0.2 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_outer_S">
+      <static>true</static>
+      <pose>0 -8 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>16.4 0.2 2.5</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>16.4 0.2 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_outer_W">
+      <static>true</static>
+      <pose>-8 0 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.2 16.4 2.5</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>0.2 16.4 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_outer_E">
+      <static>true</static>
+      <pose>8 0 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.2 16.4 2.5</size></box></geometry></collision>
+        <visual name="vis">
+          <geometry><box><size>0.2 16.4 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="H_y6_x-8_to_-5">
+      <static>true</static><pose>-6.5 6 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>3.0 0.2 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>3.0 0.2 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="H_y6_x0_to_4">
+      <static>true</static><pose>2 6 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>4.0 0.2 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>4.0 0.2 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="H_y6_x6_to_8">
+      <static>true</static><pose>7 6 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>2.0 0.2 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.0 0.2 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="H_y4_x-6_to_-2">
+      <static>true</static><pose>-4 4 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>4.0 0.2 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>4.0 0.2 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="H_y4_x2_to_8">
+      <static>true</static><pose>5 4 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>6.0 0.2 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>6.0 0.2 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="H_y2_x-8_to_-4">
+      <static>true</static><pose>-6 2 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>4.0 0.2 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>4.0 0.2 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="H_y2_x-2_to_2">
+      <static>true</static><pose>0 2 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>4.0 0.2 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>4.0 0.2 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="H_y2_x6_to_8">
+      <static>true</static><pose>7 2 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>2.0 0.2 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.0 0.2 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="H_y0_x-4_to_0">
+      <static>true</static><pose>-2 0 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>4.0 0.2 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>4.0 0.2 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="H_y0_x4_to_8">
+      <static>true</static><pose>6 0 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>4.0 0.2 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>4.0 0.2 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="H_y-2_x-8_to_-2">
+      <static>true</static><pose>-5 -2 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>6.0 0.2 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>6.0 0.2 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="H_y-2_x0_to_2">
+      <static>true</static><pose>1 -2 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>2.0 0.2 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.0 0.2 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="H_y-2_x4_to_8">
+      <static>true</static><pose>6 -2 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>4.0 0.2 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>4.0 0.2 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="H_y-4_x-6_to_-2">
+      <static>true</static><pose>-4 -4 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>4.0 0.2 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>4.0 0.2 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="H_y-4_x2_to_4">
+      <static>true</static><pose>3 -4 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>2.0 0.2 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.0 0.2 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="H_y-6_x-8_to_-6">
+      <static>true</static><pose>-7 -6 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>2.0 0.2 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>2.0 0.2 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="H_y-6_x-2_to_2">
+      <static>true</static><pose>0 -6 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>4.0 0.2 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>4.0 0.2 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="V_x-6_y2_to_4">
+      <static>true</static><pose>-6 3 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.2 2.0 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.2 2.0 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="V_x-6_y-4_to_-2">
+      <static>true</static><pose>-6 -3 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.2 2.0 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.2 2.0 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="V_x-4_y4_to_6">
+      <static>true</static><pose>-4 5 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.2 2.0 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.2 2.0 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="V_x-4_y-8_to_-6">
+      <static>true</static><pose>-4 -7 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.2 2.0 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.2 2.0 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="V_x-2_y2_to_4">
+      <static>true</static><pose>-2 3 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.2 2.0 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.2 2.0 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="V_x0_y6_to_8">
+      <static>true</static><pose>0 7 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.2 2.0 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.2 2.0 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="V_x0_y-8_to_-4">
+      <static>true</static><pose>0 -6 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.2 4.0 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.2 4.0 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="V_x4_y-6_to_-4">
+      <static>true</static><pose>4 -5 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.2 2.0 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.2 2.0 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="V_x6_y-8_to_-4">
+      <static>true</static><pose>6 -6 1.25 0 0 0</pose>
+      <link name="link">
+        <collision name="col"><geometry><box><size>0.2 4.0 2.5</size></box></geometry></collision>
+        <visual name="vis"><geometry><box><size>0.2 4.0 2.5</size></box></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material></visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>
